@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FitCheck - Health Tracker</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f7ff;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 0 15px #aaa;
+margin-bottom:25px;
+}
+
+h1{
+color:#2c3e50;
+}
+
+button{
+width:90%;
+padding:12px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:#3498db;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.result{
+margin-top:15px;
+font-size:20px;
+font-weight:bold;
+}
+
+.hidden{
+display:none;
+}
+
+.nav button{
+background:#27ae60;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<h1>🔥 FitCheck Health Tracker</h1>
+
+
+<div class="nav">
+
+<button onclick="showBMI()">BMI & Growth Tracker</button>
+
+<button onclick="showCalories()">Calories Counter</button>
+
+</div>
+
+
+
+<!-- BMI SECTION -->
+
+<div class="card" id="bmiSection">
+
+<h2>📊 Growth & BMI Machine</h2>
+
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="gender">
+
+<option>Male</option>
+<option>Female</option>
+
+</select>
+
+
+<input type="number" id="height" placeholder="Height (cm)">
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+
+
+
+<button onclick="calculateBMI()">
+Calculate BMI
+</button>
+
+
+<div class="result" id="bmiResult"></div>
+
+
+</div>
+
+
+
+
+<!-- CALORIES SECTION -->
+
+
+<div class="card hidden" id="calorieSection">
+
+
+<h2>🔥 Calories Counter</h2>
+
+
+<select id="food">
+
+<option value="52">Apple (100g)</option>
+
+<option value="89">Banana (100g)</option>
+
+<option value="130">Rice (100g)</option>
+
+<option value="265">Roti (100g)</option>
+
+<option value="165">Chicken (100g)</option>
+
+<option value="600">Pizza (1 piece)</option>
+
+
+</select>
+
+
+<input type="number" id="quantity" placeholder="Quantity (grams)">
+
+
+
+<button onclick="calculateCalories()">
+
+Calculate Calories
+
+</button>
+
+
+
+<div class="result" id="calorieResult"></div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function showBMI(){
+
+document.getElementById("bmiSection").classList.remove("hidden");
+
+document.getElementById("calorieSection").classList.add("hidden");
+
+}
+
+
+function showCalories(){
+
+document.getElementById("calorieSection").classList.remove("hidden");
+
+document.getElementById("bmiSection").classList.add("hidden");
+
+}
+
+
+
+
+function calculateBMI(){
+
+
+let age=document.getElementById("age").value;
+
+let height=document.getElementById("height").value;
+
+let weight=document.getElementById("weight").value;
+
+
+
+if(!age || !height || !weight){
+
+alert("Enter all details");
+
+return;
+
+}
+
+
+let heightM=height/100;
+
+
+let bmi=(weight/(heightM*heightM)).toFixed(1);
+
+
+let status;
+
+
+if(age<20){
+
+if(bmi<15.5)
+
+status="Underweight Range";
+
+else if(bmi<22.5)
+
+status="Healthy Range";
+
+else if(bmi<26)
+
+status="Overweight Range";
+
+else
+
+status="High BMI Range";
+
+
+}
+
+else{
+
+
+if(bmi<18.5)
+
+status="Underweight";
+
+else if(bmi<25)
+
+status="Healthy Weight";
+
+else if(bmi<30)
+
+status="Overweight";
+
+else
+
+status="Obesity Range";
+
+
+}
+
+
+
+document.getElementById("bmiResult").innerHTML=
+
+"Your BMI: "+bmi+"<br>Status: "+status;
+
+
+
+}
+
+
+
+
+function calculateCalories(){
+
+
+let calories=document.getElementById("food").value;
+
+let quantity=document.getElementById("quantity").value;
+
+
+if(!quantity){
+
+alert("Enter quantity");
+
+return;
+
+}
+
+
+let total=(calories*quantity)/100;
+
+
+
+document.getElementById("calorieResult").innerHTML=
+
+"🔥 Total Calories: "+total.toFixed(2)+" kcal";
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
